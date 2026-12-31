@@ -83,14 +83,29 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                       setState(() => _selectedNavIndex = i),
                   destinations: const [
                     NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
                       icon: Icon(Icons.inventory_2_outlined),
                       selectedIcon: Icon(Icons.inventory_2),
                       label: 'Inventory',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.warning_amber_outlined),
-                      selectedIcon: Icon(Icons.warning_amber),
-                      label: 'Low Stock',
+                      icon: Icon(Icons.notifications_outlined),
+                      selectedIcon: Icon(Icons.notifications),
+                      label: 'Alerts',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.health_and_safety_outlined),
+                      selectedIcon: Icon(Icons.health_and_safety),
+                      label: 'Safety Guide',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.person_outline),
+                      selectedIcon: Icon(Icons.person),
+                      label: 'Profile',
                     ),
                   ],
                 )
@@ -105,14 +120,29 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                   labelType: NavigationRailLabelType.all,
                   destinations: const [
                     NavigationRailDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home),
+                      label: Text('Home'),
+                    ),
+                    NavigationRailDestination(
                       icon: Icon(Icons.inventory_2_outlined),
                       selectedIcon: Icon(Icons.inventory_2),
                       label: Text('Inventory'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.warning_amber_outlined),
-                      selectedIcon: Icon(Icons.warning_amber),
-                      label: Text('Low Stock'),
+                      icon: Icon(Icons.notifications_outlined),
+                      selectedIcon: Icon(Icons.notifications),
+                      label: Text('Alerts'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.health_and_safety_outlined),
+                      selectedIcon: Icon(Icons.health_and_safety),
+                      label: Text('Safety Guide'),
+                    ),
+                    NavigationRailDestination(
+                      icon: Icon(Icons.person_outline),
+                      selectedIcon: Icon(Icons.person),
+                      label: Text('Profile'),
                     ),
                   ],
                 ),
@@ -135,9 +165,18 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
       return const Center(child: CircularProgressIndicator());
     }
 
-    final isLowStockTab = _selectedNavIndex == 1;
-    final items = isLowStockTab
-        ? controller.filteredItems.where((e) => e.isLowStock).toList()
+    if (_selectedNavIndex == 3) {
+      return _buildSafetyGuideView(context);
+    }
+    if (_selectedNavIndex == 4) {
+      return _buildProfileView(context);
+    }
+
+    final isAlertsTab = _selectedNavIndex == 2;
+    final items = isAlertsTab
+        ? controller.filteredItems
+            .where((e) => e.isLowStock || e.quantity == 0)
+            .toList()
         : controller.filteredItems;
 
     final columns = Responsive.gridColumns(context);
@@ -150,14 +189,16 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
           sliver: SliverList.list(
             children: [
               StockHeroBanner(
-                title: isLowStockTab
-                    ? 'Low Stock Attention'
-                    : 'Welcome to Stocka',
-                subtitle: isLowStockTab
-                    ? 'Items below minimum threshold that need restocking.'
+                title: isAlertsTab
+                    ? 'Stock Alerts'
+                    : _selectedNavIndex == 1
+                        ? 'Inventory'
+                        : 'Welcome to Stocka',
+                subtitle: isAlertsTab
+                    ? 'Items below minimum threshold or out of stock.'
                     : 'Curated inventory tracking with warm clarity.',
-                icon: isLowStockTab
-                    ? Icons.warning_amber_rounded
+                icon: isAlertsTab
+                    ? Icons.notifications_active_rounded
                     : Icons.inventory_2_rounded,
               ),
               const SizedBox(height: 16),
@@ -362,6 +403,93 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSafetyGuideView(BuildContext context) {
+    final guides = [
+      (
+        'First-In, First-Out (FIFO)',
+        'Rotate older stock to the front so items are used before expiry.',
+        Icons.autorenew_rounded,
+      ),
+      (
+        'Temperature & Moisture Control',
+        'Store dry goods in cool, sealed containers away from direct sunlight.',
+        Icons.thermostat_rounded,
+      ),
+      (
+        'Low Stock Thresholds',
+        'Keep minimum stock alerts active to prevent community shortages.',
+        Icons.shield_outlined,
+      ),
+    ];
+
+    return ListView.separated(
+      key: const ValueKey('safety_guide'),
+      padding: Responsive.pagePadding(context),
+      itemCount: guides.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        final (title, desc, icon) = guides[index];
+        return Card(
+          child: ListTile(
+            leading: CircleAvatar(
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+              child: Icon(icon, color: Theme.of(context).colorScheme.primary),
+            ),
+            title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(desc),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProfileView(BuildContext context) {
+    return ListView(
+      key: const ValueKey('profile'),
+      padding: Responsive.pagePadding(context),
+      children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 28,
+                  backgroundColor: Theme.of(context).colorScheme.primary,
+                  child: Icon(
+                    Icons.person_rounded,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    size: 30,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Stocka Manager',
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        'Smart Inventory, Safer Communities',
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
