@@ -5,7 +5,7 @@ import 'features/stock/data/datasources/stock_local_datasource.dart';
 import 'features/stock/data/repositories/stock_repository_impl.dart';
 import 'features/stock/domain/usecases/stock_usecases.dart';
 import 'features/stock/presentation/controllers/stock_controller.dart';
-import 'features/stock/presentation/pages/stock_dashboard_page.dart';
+import 'features/stock/presentation/pages/splash_page.dart';
 
 void main() {
   final dataSource = StockLocalDataSourceImpl();
@@ -34,7 +34,7 @@ class StockaApp extends StatelessWidget {
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
       themeMode: ThemeMode.system,
-      home: StockDashboardPage(controller: controller),
+      home: SplashPage(controller: controller),
     );
   }
 }
