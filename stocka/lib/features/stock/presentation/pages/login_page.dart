@@ -77,8 +77,9 @@ class _LoginPageState extends State<LoginPage> {
                     child: Container(
                       width: 76,
                       height: 76,
+                      padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: AppTheme.espressoBrown,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(22),
                         boxShadow: [
                           BoxShadow(
@@ -89,10 +90,9 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ],
                       ),
-                      child: const Icon(
-                        Icons.inventory_2_rounded,
-                        color: AppTheme.creamBackground,
-                        size: 38,
+                      child: Image.asset(
+                        'assets/images/stocka_logo.png',
+                        fit: BoxFit.contain,
                       ),
                     ),
                   ),
