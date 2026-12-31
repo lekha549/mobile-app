@@ -206,6 +206,36 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                     : Icons.inventory_2_rounded,
               ),
               const SizedBox(height: 16),
+              if (controller.lowStockCount > 0 && _selectedNavIndex != 2)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Card(
+                    color: Theme.of(context).colorScheme.errorContainer,
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.warning_amber_rounded,
+                        color: Theme.of(context).colorScheme.onErrorContainer,
+                      ),
+                      title: Text(
+                        '${controller.lowStockCount} item(s) running low on stock',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color:
+                              Theme.of(context).colorScheme.onErrorContainer,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Tap to view low stock alerts',
+                        style: TextStyle(
+                          color:
+                              Theme.of(context).colorScheme.onErrorContainer,
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => setState(() => _selectedNavIndex = 2),
+                    ),
+                  ),
+                ),
               _buildMetricsRow(context, controller),
               const SizedBox(height: 16),
               _buildRecentActivities(context, controller),
