@@ -8,6 +8,7 @@ import '../../../../shared/widgets/stock_visuals.dart';
 import '../../domain/entities/stock_item.dart';
 import '../controllers/stock_controller.dart';
 import '../widgets/add_stock_dialog.dart';
+import '../widgets/reports_view.dart';
 import '../widgets/stock_item_card.dart';
 import 'stock_detail_page.dart';
 
@@ -68,6 +69,18 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
               ],
             ),
             actions: [
+              IconButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          ReportsPage(items: widget.controller.items),
+                    ),
+                  );
+                },
+                icon: const Icon(Icons.bar_chart_rounded),
+                tooltip: 'Reports',
+              ),
               IconButton(
                 onPressed: () => _openNotificationsSheet(context),
                 icon: Badge(
