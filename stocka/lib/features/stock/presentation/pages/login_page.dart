@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../controllers/stock_controller.dart';
+import 'signup_page.dart';
 import 'stock_dashboard_page.dart';
 
 /// Login screen for Stocka with logo, email, password, show/hide toggle,
@@ -49,10 +50,9 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   void _handleRegister() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Registration flow ready — create your Stocka account.'),
-        behavior: SnackBarBehavior.floating,
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => SignupPage(controller: widget.controller),
       ),
     );
   }
