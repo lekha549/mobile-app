@@ -83,12 +83,13 @@ class _SplashPageState extends State<SplashPage>
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        // Custom inventory box logo
+                        // Stocka application logo
                         Container(
                           width: 112,
                           height: 112,
+                          padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: AppTheme.espressoBrown,
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(28),
                             boxShadow: [
                               BoxShadow(
@@ -99,8 +100,9 @@ class _SplashPageState extends State<SplashPage>
                               ),
                             ],
                           ),
-                          child: const CustomPaint(
-                            painter: _InventoryBoxLogoPainter(),
+                          child: Image.asset(
+                            'assets/images/stocka_logo.png',
+                            fit: BoxFit.contain,
                           ),
                         ),
                         const SizedBox(height: 24),
