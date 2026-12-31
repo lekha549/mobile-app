@@ -69,6 +69,15 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
             ),
             actions: [
               IconButton(
+                onPressed: () => _openNotificationsSheet(context),
+                icon: Badge(
+                  isLabelVisible: widget.controller.lowStockCount > 0 ||
+                      widget.controller.transactions.isNotEmpty,
+                  child: const Icon(Icons.notifications_none_rounded),
+                ),
+                tooltip: 'Notifications',
+              ),
+              IconButton(
                 onPressed: widget.controller.loadItems,
                 icon: const Icon(Icons.refresh_rounded),
                 tooltip: 'Refresh inventory',
@@ -495,6 +504,55 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                   ),
                 ),
               ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openNotificationsSheet(BuildContext context) {
+    final controller = widget.controller;
+    final expiryItems =
+        controller.items.where((e) => e.quantity == 0).toList();
+
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Notifications',
+              style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+            const SizedBox(height: 12),
+            if (controller.transactions.isEmpty && expiryItems.isEmpty)
+              const Text('You are all caught up — no new notifications.')
+            else ...[
+              ...controller.transactions.take(3).map(
+                    (tx) => ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.sync_alt_rounded),
+                      title: Text('Stock Update: ${tx.itemName}'),
+                      subtitle: Text('${tx.type} • ${tx.quantity} units'),
+                    ),
+                  ),
+              ...expiryItems.take(3).map(
+                    (item) => ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.event_busy_rounded),
+                      title: Text('Expiry Reminder: ${item.name}'),
+                      subtitle: const Text('Check and restock or remove item'),
+                    ),
+                  ),
+            ],
           ],
         ),
       ),
