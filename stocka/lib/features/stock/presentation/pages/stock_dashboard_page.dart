@@ -43,7 +43,10 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
   void _openDetail(StockItem item) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => StockDetailPage(item: item),
+        builder: (_) => StockDetailPage(
+          item: item,
+          controller: widget.controller,
+        ),
       ),
     );
   }
