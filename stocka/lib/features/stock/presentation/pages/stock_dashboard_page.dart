@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/utils/responsive.dart';
+import '../../../../shared/widgets/category_grid.dart';
 import '../../../../shared/widgets/empty_state_view.dart';
 import '../../../../shared/widgets/metric_card.dart';
 import '../../../../shared/widgets/stock_visuals.dart';
@@ -212,6 +213,11 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                   hintText: 'Search by item name or SKU...',
                   prefixIcon: Icon(Icons.search_rounded),
                 ),
+              ),
+              const SizedBox(height: 12),
+              CategoryGrid(
+                selectedCategory: controller.selectedCategory,
+                onSelected: controller.setCategory,
               ),
               const SizedBox(height: 12),
               SizedBox(
