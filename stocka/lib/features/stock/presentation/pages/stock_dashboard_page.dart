@@ -163,6 +163,8 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
               const SizedBox(height: 16),
               _buildMetricsRow(context, controller),
               const SizedBox(height: 16),
+              _buildRecentActivities(context, controller),
+              const SizedBox(height: 16),
               TextField(
                 onChanged: controller.setSearchQuery,
                 decoration: const InputDecoration(
@@ -245,34 +247,46 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
 
   Widget _buildMetricsRow(BuildContext context, StockController controller) {
     final colorScheme = Theme.of(context).colorScheme;
+    final availableCount =
+        controller.items.where((item) => item.quantity > 0).length;
+    final expiredCount =
+        controller.items.where((item) => item.quantity == 0).length;
+
     final cards = [
       MetricCard(
-        title: 'Total Units',
+        title: 'Total Stock',
         value: '${controller.totalUnits}',
         icon: Icons.widgets_outlined,
       ),
       MetricCard(
-        title: 'Inventory Value',
-        value: '\$${controller.totalInventoryValue.toStringAsFixed(0)}',
-        icon: Icons.attach_money_rounded,
+        title: 'Available Items',
+        value: '$availableCount',
+        icon: Icons.check_circle_outline_rounded,
         accentColor: colorScheme.secondary,
       ),
       MetricCard(
-        title: 'Low Stock Alerts',
+        title: 'Low Stock',
         value: '${controller.lowStockCount}',
         icon: Icons.warning_amber_rounded,
         accentColor: colorScheme.error,
       ),
+      MetricCard(
+        title: 'Expired Items',
+        value: '$expiredCount',
+        icon: Icons.event_busy_rounded,
+        accentColor: colorScheme.tertiary,
+      ),
     ];
 
     if (Responsive.isMobile(context)) {
-      return Column(
-        children: cards
-            .map((c) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: c,
-                ))
-            .toList(),
+      return GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        crossAxisSpacing: 10,
+        mainAxisSpacing: 10,
+        childAspectRatio: 1.55,
+        children: cards,
       );
     }
 
@@ -285,6 +299,69 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                 ),
               ))
           .toList(),
+    );
+  }
+
+  Widget _buildRecentActivities(
+      BuildContext context, StockController controller) {
+    final recentItems = [...controller.items]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    final topRecent = recentItems.take(3).toList();
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.history_rounded,
+                  size: 20,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  'Recent Activities',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (topRecent.isEmpty)
+              Text(
+                'No recent stock activity yet.',
+                style: Theme.of(context).textTheme.bodyMedium,
+              )
+            else
+              ...topRecent.map(
+                (item) => Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.fiber_manual_record, size: 8),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${item.name} (${item.quantity} ${item.unit})',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      Text(
+                        item.isLowStock ? 'Low Stock' : 'Updated',
+                        style: Theme.of(context).textTheme.labelSmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }
