@@ -10,6 +10,7 @@ import '../controllers/stock_controller.dart';
 import '../widgets/add_stock_dialog.dart';
 import '../widgets/reports_view.dart';
 import '../widgets/stock_item_card.dart';
+import 'profile_page.dart';
 import 'stock_detail_page.dart';
 
 /// Responsive Material 3 dashboard for Stocka.
@@ -195,7 +196,7 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
       return _buildSafetyGuideView(context);
     }
     if (_selectedNavIndex == 4) {
-      return _buildProfileView(context);
+      return ProfilePage(controller: widget.controller);
     }
 
     final isAlertsTab = _selectedNavIndex == 2;
