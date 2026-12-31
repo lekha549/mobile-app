@@ -283,7 +283,29 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                       onTap: () => _openDetail(item),
                       onIncrement: () => controller.adjustQuantity(item, 1),
                       onDecrement: () => controller.adjustQuantity(item, -1),
-                      onDelete: () => controller.deleteItem(item.id),
+                      onDelete: () async {
+                        final confirmed = await showDialog<bool>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('Delete Item'),
+                            content: Text(
+                                'Are you sure you want to delete "${item.name}"?'),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(ctx).pop(false),
+                                child: const Text('Cancel'),
+                              ),
+                              FilledButton(
+                                onPressed: () => Navigator.of(ctx).pop(true),
+                                child: const Text('Delete'),
+                              ),
+                            ],
+                          ),
+                        );
+                        if (confirmed == true) {
+                          await controller.deleteItem(item.id);
+                        }
+                      },
                     ),
                   );
                 },

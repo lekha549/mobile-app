@@ -109,6 +109,37 @@ class _StockDetailPageState extends State<StockDetailPage> {
     }
   }
 
+  Future<void> _confirmDelete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Item'),
+        content: Text('Are you sure you want to delete "${_item.name}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await widget.controller?.deleteItem(_item.id);
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    }
+  }
+
   StockItem get item => _item;
 
   @override
@@ -124,6 +155,11 @@ class _StockDetailPageState extends State<StockDetailPage> {
             onPressed: _openEditDialog,
             icon: const Icon(Icons.edit_outlined),
             tooltip: 'Edit item',
+          ),
+          IconButton(
+            onPressed: _confirmDelete,
+            icon: const Icon(Icons.delete_outline_rounded),
+            tooltip: 'Delete item',
           ),
         ],
       ),
@@ -211,6 +247,37 @@ class _DetailRow extends StatelessWidget {
     required this.value,
     this.valueColor,
   });
+
+  Future<void> _confirmDelete() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Item'),
+        content: Text('Are you sure you want to delete "${_item.name}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(context).colorScheme.error,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      await widget.controller?.deleteItem(_item.id);
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    }
+  }
 
   StockItem get item => _item;
 
