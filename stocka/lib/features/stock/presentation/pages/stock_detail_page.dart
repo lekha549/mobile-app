@@ -140,6 +140,18 @@ class _StockDetailPageState extends State<StockDetailPage> {
     }
   }
 
+  Future<void> _stockInOut(int delta) async {
+    await widget.controller?.adjustQuantity(_item, delta);
+    if (mounted) {
+      setState(() {
+        _item = _item.copyWith(
+          quantity: (_item.quantity + delta).clamp(0, 999999),
+          updatedAt: DateTime.now(),
+        );
+      });
+    }
+  }
+
   StockItem get item => _item;
 
   @override
@@ -276,6 +288,18 @@ class _DetailRow extends StatelessWidget {
       if (mounted) {
         Navigator.of(context).pop();
       }
+    }
+  }
+
+  Future<void> _stockInOut(int delta) async {
+    await widget.controller?.adjustQuantity(_item, delta);
+    if (mounted) {
+      setState(() {
+        _item = _item.copyWith(
+          quantity: (_item.quantity + delta).clamp(0, 999999),
+          updatedAt: DateTime.now(),
+        );
+      });
     }
   }
 

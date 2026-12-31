@@ -2,6 +2,25 @@ import 'package:flutter/foundation.dart';
 import '../../domain/entities/stock_item.dart';
 import '../../domain/usecases/stock_usecases.dart';
 
+/// Represents a Stocka In or Stocka Out transaction.
+class StockTransaction {
+  final String id;
+  final String itemId;
+  final String itemName;
+  final String type;
+  final int quantity;
+  final DateTime timestamp;
+
+  const StockTransaction({
+    required this.id,
+    required this.itemId,
+    required this.itemName,
+    required this.type,
+    required this.quantity,
+    required this.timestamp,
+  });
+}
+
 /// Presentation controller managing Stocka inventory state.
 class StockController extends ChangeNotifier {
   final GetStockItems _getStockItems;
@@ -20,10 +39,13 @@ class StockController extends ChangeNotifier {
         _deleteStockItem = deleteStockItem;
 
   List<StockItem> _items = [];
+  final List<StockTransaction> _transactions = [];
   bool _isLoading = false;
   String _searchQuery = '';
   String _selectedCategory = 'All';
 
+  List<StockItem> get items => List.unmodifiable(_items);
+  List<StockTransaction> get transactions => List.unmodifiable(_transactions);
   bool get isLoading => _isLoading;
   String get searchQuery => _searchQuery;
   String get selectedCategory => _selectedCategory;
@@ -77,6 +99,20 @@ class StockController extends ChangeNotifier {
 
   Future<void> adjustQuantity(StockItem item, int delta) async {
     final nextQty = (item.quantity + delta).clamp(0, 999999);
+    final actualDelta = nextQty - item.quantity;
+    if (actualDelta != 0) {
+      _transactions.insert(
+        0,
+        StockTransaction(
+          id: 'tx-${DateTime.now().millisecondsSinceEpoch}',
+          itemId: item.id,
+          itemName: item.name,
+          type: actualDelta > 0 ? 'Stocka In' : 'Stocka Out',
+          quantity: actualDelta.abs(),
+          timestamp: DateTime.now(),
+        ),
+      );
+    }
     await _updateStockItem(
       item.copyWith(quantity: nextQty, updatedAt: DateTime.now()),
     );
