@@ -562,19 +562,28 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
   Widget _buildSafetyGuideView(BuildContext context) {
     final guides = [
       (
-        'First-In, First-Out (FIFO)',
-        'Rotate older stock to the front so items are used before expiry.',
-        Icons.autorenew_rounded,
+        'Flood Safety',
+        'Move to higher ground, avoid walking or driving through floodwater, and keep emergency water & dry food sealed.',
+        Icons.flood_rounded,
+        const Color(0xFF1E88E5),
       ),
       (
-        'Temperature & Moisture Control',
-        'Store dry goods in cool, sealed containers away from direct sunlight.',
-        Icons.thermostat_rounded,
+        'Fire Safety',
+        'Stay low under smoke, use stairs instead of elevators, check exits, and keep fire extinguishers accessible.',
+        Icons.local_fire_department_rounded,
+        const Color(0xFFE53935),
       ),
       (
-        'Low Stock Thresholds',
-        'Keep minimum stock alerts active to prevent community shortages.',
-        Icons.shield_outlined,
+        'Earthquake Safety',
+        'Drop, Cover, and Hold On under sturdy furniture away from windows; shut off gas if you smell a leak.',
+        Icons.landslide_rounded,
+        const Color(0xFF8D6E63),
+      ),
+      (
+        'First Aid Essentials',
+        'Clean wounds with sterile water, apply pressure to bleeding, and keep bandages, antiseptics, and medications stocked.',
+        Icons.medical_services_rounded,
+        const Color(0xFF43A047),
       ),
     ];
 
@@ -584,15 +593,44 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
       itemCount: guides.length,
       separatorBuilder: (_, __) => const SizedBox(height: 12),
       itemBuilder: (context, index) {
-        final (title, desc, icon) = guides[index];
+        final (title, desc, icon, tint) = guides[index];
         return Card(
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-              child: Icon(icon, color: Theme.of(context).colorScheme.primary),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: tint.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(icon, color: tint, size: 28),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        desc,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(desc),
           ),
         );
       },
