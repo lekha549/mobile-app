@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../controllers/stock_controller.dart';
-import 'stock_dashboard_page.dart';
+import 'login_page.dart';
 
 /// Attractive Stocka splash screen with custom inventory box logo,
 /// "Smart Inventory, Safer Communities" tagline, brown-white background
@@ -48,7 +48,7 @@ class _SplashPageState extends State<SplashPage>
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 450),
         pageBuilder: (_, __, ___) =>
-            StockDashboardPage(controller: widget.controller),
+            LoginPage(controller: widget.controller),
         transitionsBuilder: (_, animation, __, child) =>
             FadeTransition(opacity: animation, child: child),
       ),
