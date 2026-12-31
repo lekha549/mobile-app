@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'core/constants/app_constants.dart';
+import 'core/services/firebase_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/stock/data/datasources/stock_local_datasource.dart';
 import 'features/stock/data/repositories/stock_repository_impl.dart';
@@ -7,7 +8,9 @@ import 'features/stock/domain/usecases/stock_usecases.dart';
 import 'features/stock/presentation/controllers/stock_controller.dart';
 import 'features/stock/presentation/pages/splash_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await FirebaseService.initialize();
   final dataSource = StockLocalDataSourceImpl();
   final repository = StockRepositoryImpl(dataSource);
   final controller = StockController(
