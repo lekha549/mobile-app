@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/utils/input_validators.dart';
 import '../../domain/entities/stock_item.dart';
 
 /// Dialog form to add a new stock item with name, category, quantity,
@@ -147,8 +146,13 @@ class _AddStockDialogState extends State<AddStockDialog> {
                         labelText: 'Quantity',
                         prefixIcon: Icon(Icons.numbers_rounded),
                       ),
-                      validator: (v) =>
-                          InputValidators.nonNegativeInt(v, fieldName: 'Qty'),
+                      validator: (v) {
+                        final parsed = int.tryParse(v?.trim() ?? '');
+                        if (parsed == null || parsed < 0) {
+                          return 'Invalid';
+                        }
+                        return null;
+                      },
                     ),
                   ),
                   const SizedBox(width: 10),
