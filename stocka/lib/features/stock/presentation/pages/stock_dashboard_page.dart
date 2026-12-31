@@ -236,6 +236,40 @@ class _StockDashboardPageState extends State<StockDashboardPage> {
                     ),
                   ),
                 ),
+              if (controller.items.any((e) => e.quantity == 0) &&
+                  _selectedNavIndex != 2)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Card(
+                    color: Theme.of(context).colorScheme.tertiaryContainer,
+                    child: ListTile(
+                      leading: Icon(
+                        Icons.event_busy_rounded,
+                        color:
+                            Theme.of(context).colorScheme.onTertiaryContainer,
+                      ),
+                      title: Text(
+                        '${controller.items.where((e) => e.quantity == 0).length} expired / soon-to-expire item(s)',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onTertiaryContainer,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Tap to review expiry alerts',
+                        style: TextStyle(
+                          color: Theme.of(context)
+                              .colorScheme
+                              .onTertiaryContainer,
+                        ),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => setState(() => _selectedNavIndex = 2),
+                    ),
+                  ),
+                ),
               _buildMetricsRow(context, controller),
               const SizedBox(height: 16),
               _buildRecentActivities(context, controller),
